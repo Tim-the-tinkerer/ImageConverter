@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Converter — Help</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --accent: #2a7ab8;
+      --accent-soft: rgba(42, 122, 184, 0.14);
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #d2d2d7;
+      --ok: #1f8a4c;
+      --warn: #b36b00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e;
+        --card: #2c2c2e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: #3a3a3c;
+        --accent: #5eb0de;
+        --accent-soft: rgba(94, 176, 222, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 24px 56px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 1.02rem;
+    }
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 28px;
+    }
+    nav.toc a {
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    h2 {
+      font-size: 1.12rem;
+      margin: 32px 0 10px;
+      color: var(--accent);
+      scroll-margin-top: 16px;
+    }
+    h3 {
+      font-size: 0.98rem;
+      margin: 18px 0 8px;
+    }
+    p, li { font-size: 0.97rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 12px 0;
+    }
+    code, kbd {
+      font-family: "SF Mono", Menlo, ui-monospace, monospace;
+      font-size: 0.88em;
+      background: var(--accent-soft);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+    kbd {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin: 6px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .note {
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      margin: 12px 0;
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+    }
+    .warn {
+      border-left-color: var(--warn);
+      background: rgba(179, 107, 0, 0.12);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .flow {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .flow-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .flow-step .n {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    pre.folder {
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: "SF Mono", Menlo, ui-monospace, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Image Converter Help</h1>
+  <p class="subtitle">Batch-convert images on your Mac. New files stay in place; originals move into a dated archive folder.</p>
+
+  <nav class="toc">
+    <a href="#quickstart">Quick start</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#formats">Formats</a>
+    <a href="#settings">Settings</a>
+    <a href="#jpeg-subsampling">JPEG subsampling</a>
+    <a href="#archive">Archive folder</a>
+    <a href="#queue">Queue</a>
+    <a href="#shortcuts">Shortcuts</a>
+    <a href="#tips">Tips</a>
+    <a href="#troubleshoot">Troubleshooting</a>
+  </nav>
+
+  <h2 id="quickstart">Quick start</h2>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="n">1</div>
+      <div>
+        <strong>Add images</strong>
+        <p style="margin:4px 0 0;color:var(--muted)">Drop files or folders onto the window, or click <strong>Add Files</strong> (<kbd>⌘O</kbd>).</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="n">2</div>
+      <div>
+        <strong>Choose format and options</strong>
+        <p style="margin:4px 0 0;color:var(--muted)">Pick JPEG, PNG, HEIC, and so on in the sidebar. Adjust quality, resize, and archive options if you want.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="n">3</div>
+      <div>
+        <strong>Convert</strong>
+        <p style="margin:4px 0 0;color:var(--muted)">Click <strong>Convert</strong> (<kbd>⌘↩</kbd>). Watch progress in the queue.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="n">4</div>
+      <div>
+        <strong>Find your files</strong>
+        <p style="margin:4px 0 0;color:var(--muted)">New images appear next to where the old ones were. Originals go into a <strong>Converted on …</strong> folder. Use <strong>Show Archive</strong> to open it in Finder.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="how-it-works">How it works</h2>
+  <div class="card">
+    <p style="margin-top:0"><span class="tag">Important</span></p>
+    <p>Image Converter does <strong>not</strong> put the new files in the dated folder. It does this instead:</p>
+    <ol>
+      <li>Writes each <strong>converted</strong> image next to the original (same folder, new extension).</li>
+      <li>Moves the <strong>original</strong> into a folder named like <code>Converted on 2026-07-22 at 17-45-30</code>.</li>
+    </ol>
+    <p style="margin-bottom:0">That way your working folder keeps the new format, and the old files are grouped for backup or deletion later.</p>
+  </div>
+
+  <p>Example after converting PNG → JPEG:</p>
+  <pre class="folder">Photos/
+  vacation.jpg
+  beach.jpg
+  Converted on 2026-07-22 at 17-45-30/
+    vacation.png
+    beach.png</pre>
+
+  <h2 id="formats">Formats</h2>
+  <h3>You can convert from</h3>
+  <p>Most image types macOS can open via ImageIO, including:</p>
+  <ul>
+    <li>JPEG, PNG, HEIC / HEIF</li>
+    <li>TIFF, WebP, GIF, BMP</li>
+    <li>Many camera RAW formats (CR2, CR3, NEF, ARW, DNG, and others), when supported by the system</li>
+  </ul>
+
+  <h3>You can convert to</h3>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead>
+        <tr>
+          <th>Format</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JPEG</strong></td>
+          <td>Widely compatible; quality slider; no transparency</td>
+        </tr>
+        <tr>
+          <td><strong>PNG</strong></td>
+          <td>Lossless; keeps transparency when present</td>
+        </tr>
+        <tr>
+          <td><strong>HEIC</strong></td>
+          <td>Efficient Apple format; quality slider</td>
+        </tr>
+        <tr>
+          <td><strong>TIFF</strong></td>
+          <td>Lossless; good for archival / print workflows</td>
+        </tr>
+        <tr>
+          <td><strong>WebP</strong></td>
+          <td>Always available (libwebp). Lossy quality or lossless; keeps transparency</td>
+        </tr>
+        <tr>
+          <td><strong>GIF</strong></td>
+          <td>Limited colors; best for simple graphics</td>
+        </tr>
+        <tr>
+          <td><strong>BMP</strong></td>
+          <td>Uncompressed bitmap</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="settings">Settings</h2>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Output format</strong></td>
+          <td>Target type for the new files.</td>
+        </tr>
+        <tr>
+          <td><strong>Quality</strong></td>
+          <td>For JPEG, HEIC, and WebP (when available). Higher = larger files.</td>
+        </tr>
+        <tr>
+          <td><strong>JPEG chroma subsampling</strong></td>
+          <td>Only when output is JPEG. Controls how color is downsampled (see below).</td>
+        </tr>
+        <tr>
+          <td><strong>WebP lossless</strong></td>
+          <td>Only when output is WebP. Exact pixels; quality slider is hidden while on.</td>
+        </tr>
+        <tr>
+          <td><strong>Resize</strong></td>
+          <td>Original size, fit longest edge, set width, or scale by percent.</td>
+        </tr>
+        <tr>
+          <td><strong>Keep original file names</strong></td>
+          <td>Same base name with a new extension (e.g. <code>photo.heic</code> → <code>photo.jpg</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Strip metadata</strong></td>
+          <td>Drops EXIF, GPS, and similar tags from the new file.</td>
+        </tr>
+        <tr>
+          <td><strong>Move originals into archive folder</strong></td>
+          <td>On by default. Turn off to leave originals in place after conversion.</td>
+        </tr>
+        <tr>
+          <td><strong>Archive location</strong></td>
+          <td>Where the <code>Converted on …</code> folder is created (see below).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="jpeg-subsampling">JPEG chroma subsampling</h2>
+  <p>When the output format is <strong>JPEG</strong>, you can choose how color (chroma) is stored relative to brightness (luma):</p>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead>
+        <tr>
+          <th>Mode</th>
+          <th>What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Automatic</strong></td>
+          <td>Uses Apple ImageIO; sampling often follows quality.</td>
+        </tr>
+        <tr>
+          <td><strong>4:4:4</strong></td>
+          <td>No chroma downsampling — best for text, graphics, and sharp color edges. Larger files.</td>
+        </tr>
+        <tr>
+          <td><strong>4:2:2</strong></td>
+          <td>Half horizontal chroma resolution — good balance.</td>
+        </tr>
+        <tr>
+          <td><strong>4:2:0</strong></td>
+          <td>Half horizontal and vertical chroma — smallest files; common for photos. Default.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    Explicit 4:4:4 / 4:2:2 / 4:2:0 modes use Image Converter’s own baseline JPEG encoder so the sampling you pick is written into the file. Quality still applies.
+  </div>
+
+  <h2 id="archive">Archive folder</h2>
+  <p>When archiving is enabled, originals move into a new folder whose name includes the date and time conversion started:</p>
+  <pre class="folder">Converted on yyyy-MM-dd at HH-mm-ss</pre>
+  <p>Example: <code>Converted on 2026-07-22 at 17-45-30</code></p>
+
+  <h3>Archive location</h3>
+  <ul>
+    <li><strong>Next to source files</strong> (default) — folder is created in the same directory as each original.</li>
+    <li><strong>Desktop</strong> — all archived originals for that run go under Desktop’s dated folder.</li>
+    <li><strong>Choose folder…</strong> — pick a parent directory for the dated archive.</li>
+  </ul>
+
+  <div class="note">
+    If a file already exists with the same name, Image Converter picks a unique name (e.g. <code>photo (2).jpg</code>) so nothing is overwritten silently.
+  </div>
+
+  <p>After a batch, <strong>Show Archive</strong> opens the last archive folder in Finder.</p>
+
+  <h2 id="queue">Queue</h2>
+  <ul>
+    <li>Each row shows file name, dimensions, size, and status (Ready, Converting, Done, Failed).</li>
+    <li><strong>Clear Finished</strong> removes successful, failed, and cancelled items.</li>
+    <li><strong>Clear All</strong> empties the queue (not while converting).</li>
+    <li>Right-click a row to remove it, or reveal the original / converted file in Finder.</li>
+    <li>Swipe or delete to remove items when idle.</li>
+  </ul>
+
+  <h2 id="shortcuts">Keyboard shortcuts</h2>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead>
+        <tr>
+          <th>Shortcut</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><kbd>⌘O</kbd></td>
+          <td>Add files or folders</td>
+        </tr>
+        <tr>
+          <td><kbd>⌘↩</kbd></td>
+          <td>Start conversion</td>
+        </tr>
+        <tr>
+          <td><kbd>⌘.</kbd></td>
+          <td>Cancel conversion</td>
+        </tr>
+        <tr>
+          <td><kbd>⇧⌘/</kbd></td>
+          <td>Open this Help window</td>
+        </tr>
+        <tr>
+          <td><kbd>⌘,</kbd></td>
+          <td>Settings (About)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="tips">Tips</h2>
+  <ul>
+    <li><strong>HEIC → JPEG</strong> for sharing with non-Apple devices: convert, then delete or keep the archive of originals.</li>
+    <li><strong>Folders</strong> can be dropped; images are collected recursively (hidden files skipped).</li>
+    <li>Duplicate paths in the same batch are only added once.</li>
+    <li>Same-format re-encodes (e.g. JPEG → JPEG with lower quality) still archive the previous file when archiving is on.</li>
+    <li>Use a lower quality or resize longest edge to shrink large photo libraries for web or email.</li>
+  </ul>
+
+  <h2 id="troubleshoot">Troubleshooting</h2>
+  <div class="card">
+    <h3 style="margin-top:0">Conversion failed for a file</h3>
+    <p>Some files (corrupt images, unusual RAW, or SVG) may not decode. The queue shows the error; other files still process.</p>
+
+    <h3>WebP not in the format list</h3>
+    <p>Encoding WebP depends on macOS / ImageIO support. Use PNG or JPEG if WebP is missing.</p>
+
+    <h3>Can’t move originals</h3>
+    <p>You need write permission on the source folder. Files on read-only volumes or some cloud placeholders may fail to move after convert — the new file may still have been written.</p>
+
+    <h3>Permission or sandbox issues</h3>
+    <p>This build is a normal Mac app (not App Store sandbox). Prefer opening files from folders you own (Desktop, Pictures, external drives you can write to).</p>
+  </div>
+
+  <div class="note warn">
+    <strong>Always keep a backup</strong> before batch-converting large libraries. Archiving moves originals rather than deleting them, but a backup is still best practice.
+  </div>
+
+  <footer>
+    Image Converter 1.0.2 · ImageIO + libwebp (WebP) + custom JPEG chroma encoder · Help updated 2026-07-22
+  </footer>
+</main>
+</body>
+</html>
